@@ -240,8 +240,18 @@ pub fn build(env: &BuildEnv, libraries: Vec<(Target, PathBuf)>, out: &Path) -> R
 
     let opt = env.target().opt();
     let format = env.target().format();
+    
+    log::error!("About to run gradle");
+    #[cfg(target_os = "windows")]
+    let gradle_name = {
+        "gradle.bat"
+    };
+    #[cfg(not(target_os = "windows"))]
+    let gradle_name = {
+        "gradle"
+    };
     task::run(
-        Command::new("gradle")
+        Command::new(gradle_name)
             .current_dir(&gradle)
             .arg(match format {
                 Format::Aab => "bundle",
