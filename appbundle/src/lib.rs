@@ -28,6 +28,7 @@ pub struct AppBundle {
     info: InfoPlist,
     entitlements: Option<Value>,
     development: bool,
+    ad_hoc: bool,
 }
 
 impl AppBundle {
@@ -41,6 +42,7 @@ impl AppBundle {
             info,
             entitlements: None,
             development: false,
+            ad_hoc: true,
         })
     }
 
@@ -200,6 +202,7 @@ impl AppBundle {
             );
         }
         self.entitlements = Some(entitlements);
+        self.ad_hoc = false;
         std::fs::write(self.appdir().join("embedded.mobileprovision"), raw_profile)?;
         Ok(())
     }
@@ -207,6 +210,23 @@ impl AppBundle {
     pub fn finish(&self, signer: Option<Signer>) -> Result<()> {
         let path = self.content_dir().join("Info.plist");
         plist::to_file_xml(path, &self.info)?;
+
+        if self.ad_hoc {
+            let mut signing_settings = SigningSettings::default();
+
+            signing_settings.set_code_signature_flags(
+                SettingsScope::Main,
+                CodeSignatureFlags::ADHOC,
+            );
+
+            let bundle_signer = BundleSigner::new_from_path(self.appdir())?;
+            bundle_signer.write_signed_bundle(
+                self.appdir(),
+                &signing_settings,
+            )?;
+
+            return Ok(());
+        }
 
         if let Some(signer) = signer {
             println!("signing {}", self.appdir().display());
