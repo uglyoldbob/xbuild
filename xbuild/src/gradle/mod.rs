@@ -217,6 +217,11 @@ pub fn build(env: &BuildEnv, libraries: Vec<(Target, PathBuf)>, out: &Path) -> R
         copy_dir_all(src_dir, dest_dir)?;
     }
 
+    if let Some(p) = &config.res_dir {
+        let src_dir = env.root_dir().join(p);
+        copy_dir_all(src_dir, res)?;
+    }
+
     let srcs = [
         env.cargo().package_root().join("kotlin"),
         env.platform_dir().join("wry"),

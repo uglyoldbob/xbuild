@@ -82,6 +82,12 @@ pub struct Application {
     pub label: Option<String>,
     #[serde(rename(serialize = "android:appComponentFactory"))]
     pub app_component_factory: Option<String>,
+    #[serde(rename(serialize = "android:allowBackup"))]
+    pub allow_backup: Option<bool>,
+    #[serde(rename(serialize = "android:fullBackupContent"))]
+    pub full_backup_content: Option<String>,
+    #[serde(rename(serialize = "android:dataExtractionRules"))]
+    pub data_extraction_rules: Option<String>,
     #[serde(rename(serialize = "meta-data"))]
     #[serde(default)]
     pub meta_data: Vec<MetaData>,

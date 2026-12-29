@@ -473,6 +473,9 @@ pub struct AndroidConfig {
     pub aars: Vec<String>,
     #[serde(default)]
     pub java_code_dir: Option<String>,
+    /// A directory of android resources (`res/xml/...`) copied into `app/src/main/res`.
+    #[serde(default)]
+    pub res_dir: Option<String>,
     /// Defaults to [`false`], but uses [`true`] when the user builds a format that requires
     /// `gradle` (i.e. [`Format::Aab`]).
     #[serde(default)]
